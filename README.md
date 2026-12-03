@@ -19,6 +19,13 @@ npm run build
 npm run preview
 ```
 
+## Canlı yayın
+
+`main` dalına yapılan her push, GitHub Actions ile GitHub Pages dağıtımını
+başlatır. İlk dağıtımdan önce GitHub deposunda **Settings → Pages → Build and
+deployment → Source** alanından **GitHub Actions** seçilmelidir. Site adresi:
+https://aytigin-netizen.github.io/akil_pro/
+
 ## Bileşen
 
 Ana görselleştirme [src/components/DusunurIliskiVeEtkiAgi.tsx](./src/components/DusunurIliskiVeEtkiAgi.tsx)
