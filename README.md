@@ -32,6 +32,7 @@ Ana görselleştirme [src/components/DusunurIliskiVeEtkiAgi.tsx](./src/component
 dosyasındadır. Varsayılan veri seti bileşenin içindedir; özel kayıt, portre,
 kronoloji ve etkileşim verileri bileşen özellikleriyle verilebilir.
 
-Portre dosyaları bu projeye dahil değildir. Portre eklemek için görselleri
-`public/images/` altına koyup `portraitMap` özelliğinde `/images/dosya.jpg`
-biçiminde eşleyin.
+Varsayılan düşünür portreleri `public/images/` altındaki SVG dosyalarında
+bulunur ve bileşen tarafından otomatik eşlenir. Bunlar temsili illüstrasyonlardır;
+gerçek portrelerle değiştirmek veya özel görsel eklemek için dosyaları bu klasöre
+koyup `portraitMap` özelliğinde `/images/dosya.jpg` biçiminde eşleyin.

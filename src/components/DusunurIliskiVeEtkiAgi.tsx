@@ -197,16 +197,16 @@ const PLACE_REGION_MAP: Record<string, string> = {
 };
 
 export const DEFAULT_PORTRAIT_MAP: Record<string, string> = {
-  D01: '/src/assets/images/thinker_d01_ahi_evran_1795612744000.jpg',
-  D02: '/src/assets/images/thinker_d02_davud_kayseri_1795612745473.jpg',
-  D03: '/src/assets/images/thinker_d03_haci_bayram_1795612745602.jpg',
-  D04: '/src/assets/images/thinker_d04_haci_bektas_1795612745849.jpg',
-  D05: '/src/assets/images/thinker_d05_mevlana_1795612746511.jpg',
-  D06: '/src/assets/images/thinker_d06_molla_fenari_1795612747141.jpg',
-  D07: '/src/assets/images/thinker_d07_sadreddin_konevi_1795612747864.jpg',
-  D08: '/src/assets/images/thinker_d08_siraceddin_urmevi_1795612748306.jpg',
-  D09: '/src/assets/images/thinker_d09_yunus_emre_1795612748842.jpg',
-  D10: '/src/assets/images/thinker_d10_ibnul_arabi_1795612749901.jpg',
+  D01: `${import.meta.env.BASE_URL}images/ahi_evran.svg`,
+  D02: `${import.meta.env.BASE_URL}images/davud_kayseri.svg`,
+  D03: `${import.meta.env.BASE_URL}images/haci_bayram.svg`,
+  D04: `${import.meta.env.BASE_URL}images/haci_bektas.svg`,
+  D05: `${import.meta.env.BASE_URL}images/mevlana.svg`,
+  D06: `${import.meta.env.BASE_URL}images/molla_fenari.svg`,
+  D07: `${import.meta.env.BASE_URL}images/sadreddin_konevi.svg`,
+  D08: `${import.meta.env.BASE_URL}images/siraceddin_urmevi.svg`,
+  D09: `${import.meta.env.BASE_URL}images/yunus_emre.svg`,
+  D10: `${import.meta.env.BASE_URL}images/ibnul_arabi.svg`,
 };
 
 export const DEFAULT_CHRONOLOGY_META: Record<string, ThinkerChronologyMeta> = {
@@ -1010,10 +1010,13 @@ export function DusunurIliskiVeEtkiAgi({
           .attr('y', -r)
           .attr('width', r * 2)
           .attr('height', r * 2)
-          .attr('preserveAspectRatio', 'xMidYMin slice')
+          .attr('preserveAspectRatio', 'xMidYMid slice')
           .attr('clip-path', `url(#standalone-clip-${d.id})`)
           .on('error', function () {
             d3.select(this).remove();
+            setBrokenPortraits((prev) =>
+              prev[d.id] ? prev : { ...prev, [d.id]: true }
+            );
           });
       }
     });
